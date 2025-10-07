@@ -9,6 +9,7 @@ const orderItemSchema = new mongoose.Schema({
 const orderSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   items: [orderItemSchema],
+  
   totalPrice: Number,
   paymentMethod: String,
   paymentResult: Object, // payment gateway response
