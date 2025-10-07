@@ -20,3 +20,12 @@ pnpm-debug.log*
 # Misc
 .DS_Store
 .vscode/
+
+my-project/public/cosmetics/
+my-project/public/haircare/
+my-project/public/lipstick/
+my-project/public/mens\ footwear/
+my-project/public/womens\ footwear/
+my-project/public/vegetables/
+my-project/public/perfume/
+my-project/public/womens/
