@@ -20,7 +20,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { OrderProvider } from "./context/OrderContext";
 import OrderHistory from "./pages/OrderHistory";
 import Dashboard from "./components/Dashboard";
-
+import Footer from "./components/Footer";
 
 function LayoutRoutes() {
   // ✅ show toast message here from CartContext
@@ -51,12 +51,11 @@ function LayoutRoutes() {
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
         <ToastContainer position="top-center" />
-
+      <Footer />
     </>
   );
 }
 
-// ✅ style for toast
 const toastStyle = {
   position: "fixed",
   top: 18,

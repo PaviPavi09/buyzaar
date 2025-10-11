@@ -1,4 +1,3 @@
-// src/pages/Wishlist.jsx
 import React from "react";
 import { useWishlist } from "../context/WishlistContext";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,9 +6,9 @@ import { toast } from "react-toastify";
 
 export default function Wishlist() {
   const { wishlist, toggleWishlist, isInWishlist } = useWishlist();
-  const { addToCart } = useCart(); // ✅ access cart context
+  const { addToCart } = useCart();
   const navigate = useNavigate();
-   const offerColors = {
+  const offerColors = {
     hot: "#e60000",
     sale: "#0077cc",
     bestsell: "#ff9900",
@@ -46,9 +45,16 @@ export default function Wishlist() {
                 </Link>
               </div>
 
-              {item.offer && <span className="offer-badge"  style={{
-                        backgroundColor: offerColors[item.offer.toLowerCase()],
-                      }}>{item.offer}</span>}
+              {item.offer && (
+                <span
+                  className="offer-badge"
+                  style={{
+                    backgroundColor: offerColors[item.offer.toLowerCase()],
+                  }}
+                >
+                  {item.offer}
+                </span>
+              )}
 
               <img src={item.image} alt={item.name} />
             </div>
@@ -71,7 +77,6 @@ export default function Wishlist() {
                 </span>
               </div>
               <div className="product-buttons">
-                {/* ✅ ADD TO CART BUTTON */}
                 <button
                   className="product-button-cart"
                   onClick={() => {
@@ -81,26 +86,23 @@ export default function Wishlist() {
                 >
                   Add <i className="fa-solid fa-cart-shopping"></i>
                 </button>
-
-                {/* ✅ BUY NOW BUTTON */}
                 <button
                   className="product-button-buy"
                   onClick={() => {
-                    addToCart(item); // ensure it's in cart
+                    addToCart(item); 
                     toast.info(`Redirecting to checkout for ${item.name}`);
-                    navigate("/checkout"); // or your cart/checkout page route
+                    navigate("/checkout"); 
                   }}
                 >
                   Buy Now
                 </button>
-               <button
-  className="product-button-remove"
-  onClick={() => toggleWishlist(item)}
-  title="Remove from Wishlist"
->
-  <i className="fa fa-trash"></i>
-</button>
-
+                <button
+                  className="product-button-remove"
+                  onClick={() => toggleWishlist(item)}
+                  title="Remove from Wishlist"
+                >
+                  <i className="fa fa-trash"></i>
+                </button>
               </div>
             </div>
           </div>

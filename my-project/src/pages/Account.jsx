@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+
+
 export default function Account() {
   const [isLogin, setlogin] = useState(true);
   const [name, setname] = useState("");
@@ -27,17 +29,13 @@ export default function Account() {
         return; 
       }
     }
-    // ✅ after validation, before showing popup, set the user in localStorage
   const currentUser = {
-    id: email,           // you can also use a generated id from backend
-    name: name || email, // for signup use name, for login use email
+    id: email,           
+    name: name || email,
     email: email,
   };
   localStorage.setItem("currentUser", JSON.stringify(currentUser));
-  // Save logged-in user
-localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-// also add to users array (only add if not exists)
 const users = JSON.parse(localStorage.getItem("users") || "[]");
 if (!users.find(u => u.id === currentUser.id)) {
   users.unshift({...currentUser, role: "customer"});
@@ -50,6 +48,10 @@ if (!users.find(u => u.id === currentUser.id)) {
       setmessage(" Signup Successful!");
     }
 
+        // create a simple local token for client-side usage
+        const token = btoa(`${currentUser.email}:${Date.now()}`);
+        localStorage.setItem("token", token);
+
     setShowPopup(true); 
 
     setemail("");
@@ -59,6 +61,7 @@ if (!users.find(u => u.id === currentUser.id)) {
     setname("");
     setconfirmpassword("");
   };
+
 
   return (
     <>

@@ -437,4 +437,43 @@ export const productlist = [
     },
   ];
 
+  export const reviews = [
+      {
+        title: "Variety of Styles!",
+        text: "Fantastic shop! Great selection, fair prices, and friendly staff. Highly recommended.",
+        author: "Sybil Sharp",
+        stars: 5,
+      },
+      {
+        title: "Quality of Clothing!",
+        text: "I absolutely love this shop! The products are high-quality and the customer service is excellent.",
+        author: "Mark G.",
+        stars: 5,
+      },
+      {
+        title: "Customer Service!",
+        text: "The staff is incredibly friendly and helpful. They always make sure I’m satisfied.",
+        author: "Emily S.",
+        stars: 5,
+      },
+      {
+        title: "Fast Delivery!",
+        text: "My order arrived quickly and the packaging was neat. I’m very happy with my purchase.",
+        author: "John D.",
+        stars: 5,
+      },
+      {
+        title: "Trendy Collection!",
+        text: "Always the latest styles at affordable prices. This shop never disappoints.",
+        author: "Sarah P.",
+        stars: 5,
+      },
+      {
+        title: "Excellent Support!",
+        text: "The team was quick to respond and helped me customize exactly what I needed. Their customer support is top-notch!",
+        author: "Kavya R.",
+        stars: 5,
+      },
+    ];
+
 

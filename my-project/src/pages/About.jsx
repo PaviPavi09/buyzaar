@@ -5,66 +5,27 @@ import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { useRef } from "react";
+import { reviews } from "../data/products";
 
 export default function About() {
   const [activeTab, setActiveTab] = useState("intro");
 
-    const reviews = [
-    {
-      title: "Variety of Styles!",
-      text: "Fantastic shop! Great selection, fair prices, and friendly staff. Highly recommended.",
-      author: "Sybil Sharp",
-      stars: 5,
-    },
-    {
-      title: "Quality of Clothing!",
-      text: "I absolutely love this shop! The products are high-quality and the customer service is excellent.",
-      author: "Mark G.",
-      stars: 5,
-    },
-    {
-      title: "Customer Service!",
-      text: "The staff is incredibly friendly and helpful. They always make sure I’m satisfied.",
-      author: "Emily S.",
-      stars: 5,
-    },
-    {
-      title: "Fast Delivery!",
-      text: "My order arrived quickly and the packaging was neat. I’m very happy with my purchase.",
-      author: "John D.",
-      stars: 5,
-    },
-    {
-      title: "Trendy Collection!",
-      text: "Always the latest styles at affordable prices. This shop never disappoints.",
-      author: "Sarah P.",
-      stars: 5,
-    },
-  {
-  title: "Excellent Support!",
-  text: "The team was quick to respond and helped me customize exactly what I needed. Their customer support is top-notch!",
-  author: "Kavya R.",
-  stars: 5
-}];
-
-    const [currentslide,setcurrentslide]=useState(0);
-
-    const handleclick=(index)=>{
-      setcurrentslide(index);
-    }
-    const slides=[];
-    for(let i=0;i<reviews.length;i+=3){
-      slides.push(reviews.slice(i,i+3))
-    }
-      const teamSectionRef = useRef(null);
-
   
+
+  const [currentslide, setcurrentslide] = useState(0);
+
+  const handleclick = (index) => {
+    setcurrentslide(index);
+  };
+  const slides = [];
+  for (let i = 0; i < reviews.length; i += 3) {
+    slides.push(reviews.slice(i, i + 3));
+  }
+  const teamSectionRef = useRef(null);
 
   const handleReadMore = () => {
     teamSectionRef.current.scrollIntoView({ behavior: "smooth" });
   };
-  
-  
 
   return (
     <>
@@ -177,7 +138,9 @@ export default function About() {
               shopping with us.
             </p>
           </div>
-          <button className="about-content-button" onClick={handleReadMore}>Read More</button>
+          <button className="about-content-button" onClick={handleReadMore}>
+            Read More
+          </button>
         </div>
       </div>
       <div className="our-features-about d-flex mt-5">
@@ -229,158 +192,99 @@ export default function About() {
         <div className="aboutgroup-image">
           <img src="/logo/founder.jpg" alt="image" />
           <div className="aboutimage-content">
-          <div className="aboutimage-details">
-          <h3> Founder</h3>
-          <p>John Doe</p>
+            <div className="aboutimage-details">
+              <h3> Founder</h3>
+              <p>John Doe</p>
+            </div>
+            <div className="about-icons">
+              <FaInstagram className="about-icon insta" />
+              <FaLinkedinIn className="about-icon linkedin" />
+            </div>
           </div>
-          <div className="about-icons">
-            <FaInstagram className="about-icon insta" />
-            <FaLinkedinIn className="about-icon linkedin" />
-          </div>
-        </div>
         </div>
         <div className="aboutgroup-image">
           <img src="/logo/director.jpg" alt="image" />
           <div className="aboutimage-content">
-          <div className="aboutimage-details">
-          <h3> CEO</h3>
-          <p>Sophia Taylor</p>
-        </div>
-        <div className="about-icons">
-            <FaInstagram className="about-icon insta" />
-            <FaLinkedinIn className="about-icon linkedin" />
+            <div className="aboutimage-details">
+              <h3> CEO</h3>
+              <p>Sophia Taylor</p>
+            </div>
+            <div className="about-icons">
+              <FaInstagram className="about-icon insta" />
+              <FaLinkedinIn className="about-icon linkedin" />
+            </div>
           </div>
         </div>
-        </div>
-        
+
         <div className="aboutgroup-image">
           <img src="/logo/salesmanager.jpg" alt="image" />
           <div className="aboutimage-content">
-          <div className="aboutimage-details">
-          <h3> Manager</h3>
-          <p>Olivia Martinez</p>
-        </div>
-        <div className="about-icons">
-            <FaInstagram className="about-icon insta" />
-            <FaLinkedinIn className="about-icon linkedin" />
+            <div className="aboutimage-details">
+              <h3> Manager</h3>
+              <p>Olivia Martinez</p>
+            </div>
+            <div className="about-icons">
+              <FaInstagram className="about-icon insta" />
+              <FaLinkedinIn className="about-icon linkedin" />
+            </div>
           </div>
-        </div>
         </div>
         <div className="aboutgroup-image">
           <img src="/logo/productmanager.jpg" alt="image" />
           <div className="aboutimage-content">
-          <div className="aboutimage-details">
-          <h3> Product Manager</h3>
-          <p>Emily Davis</p>
-        </div>
-        <div className="about-icons">
-            <FaInstagram className="about-icon insta" />
-            <FaLinkedinIn className="about-icon linkedin" />
+            <div className="aboutimage-details">
+              <h3> Product Manager</h3>
+              <p>Emily Davis</p>
+            </div>
+            <div className="about-icons">
+              <FaInstagram className="about-icon insta" />
+              <FaLinkedinIn className="about-icon linkedin" />
+            </div>
           </div>
-        </div>
         </div>
       </div>
       <div className="review-content">
         <h1>Customer Review</h1>
         <div className="carousel">
-        <div
-          className="carousel-track"
-          style={{ transform: `translateX(-${currentslide * 100}%)` }}
-        >
-          {slides.map((group, index) => (
-            <div className="carousel-slide" key={index}>
-              {group.map((review, idx) => (
-                <div className="review-card" key={idx}>
-                  <div className="review-card-content">
-                    <h3>{review.title}</h3>
-                    <p>"{review.text}"</p>
-                    <strong>{review.author}</strong>
-                    <div className="stars">
-  {Array.from({ length: 5 }, (_, i) =>
-    i < review.stars ? <FaStar key={i} /> : <FaRegStar key={i} />
-  )}
-</div>
+          <div
+            className="carousel-track"
+            style={{ transform: `translateX(-${currentslide * 100}%)` }}
+          >
+            {slides.map((group, index) => (
+              <div className="carousel-slide" key={index}>
+                {group.map((review, idx) => (
+                  <div className="review-card" key={idx}>
+                    <div className="review-card-content">
+                      <h3>{review.title}</h3>
+                      <p>"{review.text}"</p>
+                      <strong>{review.author}</strong>
+                      <div className="stars">
+                        {Array.from({ length: 5 }, (_, i) =>
+                          i < review.stars ? (
+                            <FaStar key={i} />
+                          ) : (
+                            <FaRegStar key={i} />
+                          )
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          ))}
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
       </div>
       <div className="carousal-nav">
-      {slides.map((_, index) => (
-        <button
-          key={index}
-          className={`nav-button ${
-            index === currentslide ? "active" : ""
-          }`}
-          onClick={() => handleclick(index)}
-        ></button>
-      ))}
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            className={`nav-button ${index === currentslide ? "active" : ""}`}
+            onClick={() => handleclick(index)}
+          ></button>
+        ))}
       </div>
-      {/* footer */}
-      <footer className="footer-container">
-        <div className="footer-content">
-          <div className="footer-section-one">
-            
-            <div className="logo-container ms-5">
-              <h1 className="logohead fs-2 fw-bolder text-white">Buyzaar</h1>
-              <h3 className="logosubhead fs-5 ms-4 fw-bold">Explore Max+</h3>
-            </div>
-            <div className="footer-each-content">
-            <p className="address">
-              Buyzaar Pvt. Ltd. 1234, Bengaluru, Karnataka - 560095
-            </p>
-            <p className="email"><i className="fa-solid fa-envelope"></i><span>support@buyzaar.com</span></p>
-            <p className="phone"><i className="fa-solid fa-phone"></i><span>91+ 9876543210</span></p>
-            <div className="social-icons d-flex gap-3">
-              <i className="fab fa-facebook-f facebook"></i>
-              <i className="fab fa-twitter twitter"></i>
-              <i className="fab fa-instagram instagram"></i>
-              <i className="fab fa-linkedin-in linkedin"></i>
-
-            </div>
-            </div>
-          </div>
-          <div className="footer-section-one">
-            <h2>Information</h2>
-            <div className="footer-each-content each-content">
-              <p>About Us</p>
-              <p>Our Stories</p>
-              <p>Size Guide</p>
-              <p>Contact Us</p>
-              <p>Career</p>
-            
-            <p>My Account</p>
-            </div>
-            </div>
-            <div className="footer-section-one">
-              <h2>Customer Services</h2>
-              <div className="footer-each-content">
-                <p>Shipping</p>
-                <p>Return & Refund</p>
-                <p>Privacy Policy</p>
-                <p>Terms & Conditions</p>
-                <p>My Wishlist</p>
-              </div>
-            </div>
-            <div className="footer-section-one">
-              <h2>Newsletter</h2>
-              <div className="footer-each-content">
-                <div className="newsletter-text">
-              <p>Sign up for our newsletter and get 10% off your first purchase</p>
-              <div className="subscribe-button-contain">
-                <input type="text" placeholder="Enter Your E-mail" className="newsletter-input" />
-              <button className="subscribe-button">Subscribe</button>
-              <p>By clicking subcribe, you agree to the <span className="terms">Terms of Service</span> and <span className="privacy">Privacy Policy.</span></p>
-              </div>
-              </div>
-              </div>
-            </div>
-        </div>
-        <p className="copyright">©{new Date().getFullYear()} Buyzaar. All Rights Reserved.</p>
-      </footer>
+     
     </>
   );
 }
